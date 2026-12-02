@@ -25,6 +25,20 @@ const btn = (page: Page, scope: string, label: string) =>
   page.locator(`${scope} button`, { hasText: label }).first();
 
 test.describe('the stage — the first screen', () => {
+  test('keyboard actions keep focus and the quiz distinguishes the row from its output', async ({ page }) => {
+    await page.goto('.');
+    for (const control of ['bit-alice-0', 'cut-1', 'reveal']) {
+      const action = page.locator(`[data-stage-control="${control}"]`);
+      await action.press('Enter');
+      await expect(action).toBeFocused();
+    }
+    await expect(page.locator('.stage-result .output-bit')).toHaveText('0');
+    const quiz = page.locator('#panel-protocol details').filter({ hasText: 'What do you now know about Alice’s bit?' });
+    await quiz.locator('summary').click();
+    await quiz.getByRole('button', { name: /Her bit is undetermined/ }).click();
+    await expect(quiz).toContainText('0 with probability 2/3 and 1 with probability 1/3');
+  });
+
   /**
    * The demo's whole premise is that you perform the trick before reading about it.
    * Before the redesign the first card sat 2688px down a 844px phone screen; this is

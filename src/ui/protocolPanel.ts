@@ -67,9 +67,14 @@ export function renderProtocolPanel(root: HTMLElement): void {
   const stepHost = h('div', { class: 'steps' });
 
   const repaint = (): void => {
+    const active = document.activeElement;
+    const stageControl = active instanceof HTMLButtonElement && stageHost.contains(active)
+      ? active.dataset.stageControl
+      : undefined;
     paintStage(stageHost, repaint);
     paintInvariant(invariantHost);
     paintSteps(stepHost);
+    if (stageControl) stageHost.querySelector<HTMLButtonElement>(`[data-stage-control="${stageControl}"]`)?.focus({ preventScroll: true });
   };
 
   root.replaceChildren(
@@ -90,9 +95,9 @@ export function renderProtocolPanel(root: HTMLElement): void {
       [
         { label: 'It was 0', correct: false },
         { label: 'It was 1', correct: false },
-        { label: 'Nothing — 0 and 1 are still equally likely', correct: true },
+        { label: 'Her bit is undetermined. The row tells us only that AND = 0.', correct: true },
       ],
-      'The two spades have hearts between them, so the answer is 0 — and all three input pairs that produce 0 can produce exactly this row, each just as often. Both of Alice’s bits remain exactly as likely as before you looked. The “Privacy” exhibit shows that as a table you can check cell by cell.',
+      'The two spades are separated, so the output is 0. With independent fair input bits, the three remaining pairs (0,0), (0,1) and (1,0) are equally likely. Alice’s bit is 0 with probability 2/3 and 1 with probability 1/3. With a uniform cut, this particular row is equally likely for each of those three pairs, so it adds no information beyond AND = 0. See the table in the “Privacy” exhibit.',
     ),
     bridge(
       'The read-off gives the right answer for every one of the five cuts, and a different-looking row each time.',
@@ -124,6 +129,7 @@ function paintStage(host: HTMLElement, repaint: () => void): void {
       type: 'button',
       class: 'btn btn-primary stage-btn',
       id: STAGE_ACTION_ID,
+      'data-stage-control': 'reveal',
       onclick: () => {
         if (!state.revealed && state.cutSource === 'random') state.shift = uniformShift();
         state.revealed = !state.revealed;
@@ -215,6 +221,7 @@ function bitControl(
       {
         type: 'button',
         class: 'btn seg-btn',
+        'data-stage-control': `bit-${who.toLowerCase()}-${v}`,
         'aria-pressed': String(get() === v),
         onclick: () => {
           set(v);
@@ -250,6 +257,7 @@ function cutControl(repaint: () => void): HTMLElement {
         {
           type: 'button',
           class: 'btn seg-btn',
+          'data-stage-control': `cut-${s}`,
           'data-depth': String(s),
           'aria-pressed': String(state.cutSource === 'manual' && state.shift === s),
           onclick: () => {
@@ -267,6 +275,7 @@ function cutControl(repaint: () => void): HTMLElement {
       {
         type: 'button',
         class: 'btn seg-btn',
+        'data-stage-control': 'cut-random',
         'data-depth': 'random',
         'aria-pressed': String(state.cutSource === 'random'),
         onclick: () => {

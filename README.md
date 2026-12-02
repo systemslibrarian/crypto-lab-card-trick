@@ -32,6 +32,10 @@ same rate. The distributions an attacker would compare are **equal**, so no amou
 computing power, no future algorithm and no quantum computer helps — there is no quantity
 for work to buy.
 
+The AND output itself can tell an observer something about the inputs. For independent fair
+bits, observing AND = 0 leaves three equally likely input pairs, so Alice's bit has probability
+2/3 of being 0. The particular zero-output row supplies no further information under a uniform cut.
+
 The state space is ten rows and five cuts, which is small enough to enumerate. Every
 probability on the page is therefore a finished sum rather than a Monte Carlo estimate,
 and the zeros are enumerated zeros rather than rounded ones.
