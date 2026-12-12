@@ -75,9 +75,9 @@ const mutations = [
   ],
   [
     'malformed reveal argument accepted',
-    [[C, 'if (argument !== null) return fail', 'if (false) return fail']],
+    [[C, 'if (argument !== null) return fail', 'if (argument !== argument) return fail']],
   ],
-  ['second reveal accepted', [[C, 'if (revealed) return fail', 'if (false) return fail']]],
+  ['second reveal accepted', [[C, 'if (revealed) return fail', 'if (revealed && false) return fail']]],
   ['forgotten sticky failure', [[C, 'if (failure) throw failure;', 'if (false) throw failure;']]],
   [
     'game stays open after finish',

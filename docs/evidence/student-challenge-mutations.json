@@ -1,0 +1,469 @@
+{
+  "recordedAt": "2026-12-12T07:59:37.832Z",
+  "baselinePassed": 7,
+  "baselineBuildPassed": true,
+  "baselineBundle": {
+    "sha256": "e573388188de50ee5b61641963cc4a586380c91b01e76dca8f9dcea6bdfcc6d4",
+    "entry": "assets/index-zfsxclTH.js",
+    "files": [
+      "assets/index-CjTBn5i2.css",
+      "assets/index-zfsxclTH.js",
+      "assets/runtime-DVIHKra9.js",
+      "card-trick-python-kit.zip",
+      "index.html",
+      "pyodide/pyodide-lock.json",
+      "pyodide/pyodide.asm.mjs",
+      "pyodide/pyodide.asm.wasm",
+      "pyodide/pyodide.mjs",
+      "pyodide/python_stdlib.zip"
+    ]
+  },
+  "validationCommand": "npm run build",
+  "sources": {
+    "src/challenge/card-trick.ts": "8d15000d7c237102d4a8a466057e1217683252187130ce72007b2062b144dedd"
+  },
+  "testsSha256": {
+    "src/challenge/card-trick.test.ts": "1916341f30fc38a32dee1972508a60f4b8514fa096710b473a3982f49c51ccd9"
+  },
+  "runnerSha256": "1b850963f26a036b8e118558b82b89dbed67cd2ef9fbdb65c16b7a300c826b1e",
+  "sharedRunner": {
+    "resolved": "git+ssh://git@github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
+  },
+  "mutations": [
+    {
+      "name": "inverted scorer",
+      "owner": "Card Trick Challenge matches the independently enumerated optimal success for every dealer",
+      "failureMessages": [
+        "AssertionError: almost: expected 0.375 to be 0.625 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/card-trick.test.ts:62:35\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "Card Trick Challenge samples Alice and the cut independently for every fresh game"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "eb460174291b408c197534779dc732c514abec09f4313e1c6e5c3cbc028bf7ce",
+        "entry": "assets/index-EHhqqCsU.js",
+        "files": [
+          "assets/index-CjTBn5i2.css",
+          "assets/index-EHhqqCsU.js",
+          "assets/runtime-BtFe6zL8.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "b700a9e4ec15d72af4243406fb9cd38fe7ecde7a040104a81e4ecef3544d1a4c"
+      },
+      "killed": true
+    },
+    {
+      "name": "hidden bit fixed to zero",
+      "owner": "Card Trick Challenge samples Alice and the cut independently for every fresh game",
+      "failureMessages": [
+        "AssertionError: expected 'SHHSH' to be 'SHSHH' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/card-trick.test.ts:95:28\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "Card Trick Challenge matches the independently enumerated optimal success for every dealer"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "c19176fbfae6897c4c6d75b0d64545a94f42a64770866e36bb2ef3338f83af71",
+        "entry": "assets/index-QhwLa7np.js",
+        "files": [
+          "assets/index-CjTBn5i2.css",
+          "assets/index-QhwLa7np.js",
+          "assets/runtime-BX3PJ4lY.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "891fd9a82f3006e7fda21eeeffdcc1d52fe0ef82f6afc673808334faf9d87c0d"
+      },
+      "killed": true
+    },
+    {
+      "name": "selected cut ignored",
+      "owner": "Card Trick Challenge samples Alice and the cut independently for every fresh game",
+      "failureMessages": [
+        "AssertionError: expected 'HSHSH' to be 'SHSHH' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/card-trick.test.ts:94:27\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "Card Trick Challenge matches the independently enumerated optimal success for every dealer"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "209c15ec120aa52a82f4cd99d76c59940ebd9a61fef6044003267a128ef4dbef",
+        "entry": "assets/index-iZfSCYpZ.js",
+        "files": [
+          "assets/index-CjTBn5i2.css",
+          "assets/index-iZfSCYpZ.js",
+          "assets/runtime-yLtKBTWr.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "1c99cb8db28bb461cba92d6e2f4971db99c72a9b4cce0c44ab0deec8e5d15f9c"
+      },
+      "killed": true
+    },
+    {
+      "name": "uniform dealer made biased",
+      "owner": "Card Trick Challenge uses the existing normalized dealer distributions while exposing only public integer weights",
+      "failureMessages": [
+        "AssertionError: expected [ …(3) ] to deeply equal [ [ 0.2, 0.2, 0.2, 0.2, 0.2 ], …(2) ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/card-trick.test.ts:82:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "a5255882dac52f87a2eb79e0f3dee4136b2efe8115576c48034fce39ab719ca2",
+        "entry": "assets/index-BMfhnz8F.js",
+        "files": [
+          "assets/index-BMfhnz8F.js",
+          "assets/index-CjTBn5i2.css",
+          "assets/runtime-bU9laj-A.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "98ec6c5d3bbb124a384059fd59aca9e3430915790aeda7dffe9725da68d37384"
+      },
+      "killed": true
+    },
+    {
+      "name": "four-depth dealer made uniform",
+      "owner": "Card Trick Challenge uses the existing normalized dealer distributions while exposing only public integer weights",
+      "failureMessages": [
+        "AssertionError: expected [ [ 0.2, 0.2, 0.2, 0.2, 0.2 ], …(2) ] to deeply equal [ [ 0.2, 0.2, 0.2, 0.2, 0.2 ], …(2) ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/card-trick.test.ts:82:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "225173d74b660ce0b6fa6614802b48f4c425cd05b275de12e52f821e76faad53",
+        "entry": "assets/index-C-PvFqbw.js",
+        "files": [
+          "assets/index-C-PvFqbw.js",
+          "assets/index-CjTBn5i2.css",
+          "assets/runtime-Bx5L8XZn.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "e6d78074c463e41b1e95a5456840ac3f75b15e2bfbddb64430033e4005a43e1a"
+      },
+      "killed": true
+    },
+    {
+      "name": "lazy dealer uses the wrong depths",
+      "owner": "Card Trick Challenge uses the existing normalized dealer distributions while exposing only public integer weights",
+      "failureMessages": [
+        "AssertionError: expected [ [ 0.2, 0.2, 0.2, 0.2, 0.2 ], …(2) ] to deeply equal [ [ 0.2, 0.2, 0.2, 0.2, 0.2 ], …(2) ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/card-trick.test.ts:82:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "ae98163e7adfc0148c1cae0f0bddb564e8434b29e77e52806a337a80be736287",
+        "entry": "assets/index-R8O9D3K_.js",
+        "files": [
+          "assets/index-CjTBn5i2.css",
+          "assets/index-R8O9D3K_.js",
+          "assets/runtime-B8OEg82E.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "0573bf82b688af4eb0d72db2d39cdc876a110893082ad537cf53044866ac94b5"
+      },
+      "killed": true
+    },
+    {
+      "name": "revealed row uses the opposite bit",
+      "owner": "Card Trick Challenge reproduces every shared browser/Python fixture",
+      "failureMessages": [
+        "AssertionError: uniform-alice-zero-no-cut: expected { row: 'SHHSH', …(2) } to deeply equal { row: 'HSHSH', …(2) }\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/card-trick.test.ts:41:9\n    at file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Pr"
+      ],
+      "otherFailures": [
+        "Card Trick Challenge matches the independently enumerated optimal success for every dealer",
+        "Card Trick Challenge samples Alice and the cut independently for every fresh game"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "f033b1368efb99a46a26128bd86d512ce6a5b3238dab1f590ffbcb23731501ff",
+        "entry": "assets/index-KDu3rzQ4.js",
+        "files": [
+          "assets/index-CjTBn5i2.css",
+          "assets/index-KDu3rzQ4.js",
+          "assets/runtime-Dfcc6NeX.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "0fb8060d5793f2c98cc606d0a36bc185ae73cb639d9de3a72ae62b9ac65042ec"
+      },
+      "killed": true
+    },
+    {
+      "name": "public weights always claim uniform",
+      "owner": "Card Trick Challenge reproduces every shared browser/Python fixture",
+      "failureMessages": [
+        "AssertionError: four-depth-alice-zero-cut-two: expected { row: 'HSHHS', …(2) } to deeply equal { row: 'HSHHS', …(2) }\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/card-trick.test.ts:41:9\n    at file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at ne"
+      ],
+      "otherFailures": [
+        "Card Trick Challenge matches the independently enumerated optimal success for every dealer",
+        "Card Trick Challenge uses the existing normalized dealer distributions while exposing only public integer weights"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "492d6b40a183778c2b8a5122bc3a2e3f99ae0f28d5b7331b776d18220ade2c0b",
+        "entry": "assets/index-NiPHqo5-.js",
+        "files": [
+          "assets/index-CjTBn5i2.css",
+          "assets/index-NiPHqo5-.js",
+          "assets/runtime-DTLIZCB2.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "35395bdc7ae669f016b3dc1acddab4e0ebef31e9bb3d83469c3f49570a107196"
+      },
+      "killed": true
+    },
+    {
+      "name": "malformed reveal argument accepted",
+      "owner": "Card Trick Challenge fails closed on malformed, repeated and post-game calls and wrong results",
+      "failureMessages": [
+        "Error: promise resolved \"{ row: 'HSHSH', …(2) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "55cd60403859d6d1ca6c51cdbed634bedff485d1e9a711944a8af6e344a54add",
+        "entry": "assets/index-Cl_yI5SR.js",
+        "files": [
+          "assets/index-CjTBn5i2.css",
+          "assets/index-Cl_yI5SR.js",
+          "assets/runtime-C9z_fT7x.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "8c9dd57199f6ff79bdb337eda037d6ef7d7976f1974ebd989f10b7d25e59c62e"
+      },
+      "killed": true
+    },
+    {
+      "name": "second reveal accepted",
+      "owner": "Card Trick Challenge fails closed on malformed, repeated and post-game calls and wrong results",
+      "failureMessages": [
+        "Error: promise resolved \"{ row: 'HSHSH', …(2) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "1f7a50cca02169b3e69da172d16f0b69a3822943a454449811544e88d23d9e47",
+        "entry": "assets/index-B5InuzAp.js",
+        "files": [
+          "assets/index-B5InuzAp.js",
+          "assets/index-CjTBn5i2.css",
+          "assets/runtime-DVnk5n-J.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "b5be4aafb2838860f4d3be5eba04ccddf6009b6ee21365e826246ad794e6fe5d"
+      },
+      "killed": true
+    },
+    {
+      "name": "forgotten sticky failure",
+      "owner": "Card Trick Challenge fails closed on malformed, repeated and post-game calls and wrong results",
+      "failureMessages": [
+        "Error: promise resolved \"{ row: 'HSHSH', …(2) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "cc9873a3c8460782820d7715c7676fe5a78cf28cee7f82b3af7a0d0209fe00a3",
+        "entry": "assets/index-CL_9-vkn.js",
+        "files": [
+          "assets/index-CL_9-vkn.js",
+          "assets/index-CjTBn5i2.css",
+          "assets/runtime-PDQwutrO.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "671129e93e837756788caa835d7f5dc8301fea66f8791a27479b965764d02e51"
+      },
+      "killed": true
+    },
+    {
+      "name": "game stays open after finish",
+      "owner": "Card Trick Challenge fails closed on malformed, repeated and post-game calls and wrong results",
+      "failureMessages": [
+        "Error: expected [Function] to throw error matching /already closed/ but got 'This game allows one reveal(None) cal…'\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "67d80751aeaa7a1678cd8399d6e7038a1057930ceee9c7f7b36d7006d3f14484",
+        "entry": "assets/index-CLScblD0.js",
+        "files": [
+          "assets/index-CLScblD0.js",
+          "assets/index-CjTBn5i2.css",
+          "assets/runtime-CNGlLA-D.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "0fbc35866292bb2c8e0c82bfdd40046e3fef8859d58776ea2a964651159ff455"
+      },
+      "killed": true
+    },
+    {
+      "name": "out-of-range result accepted",
+      "owner": "Card Trick Challenge fails closed on malformed, repeated and post-game calls and wrong results",
+      "failureMessages": [
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-card-trick/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/card-trick-challenge-mutations-mFEHrZ/src/challenge/card-trick.test.ts:106:44\n    at process.processTic"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "bundle": {
+        "sha256": "79934ed8532b6eea567762893cbbc98570119ecba444978e763bb02710101a61",
+        "entry": "assets/index-Bwnka2Wc.js",
+        "files": [
+          "assets/index-Bwnka2Wc.js",
+          "assets/index-CjTBn5i2.css",
+          "assets/runtime-BC5_Hdsl.js",
+          "card-trick-python-kit.zip",
+          "index.html",
+          "pyodide/pyodide-lock.json",
+          "pyodide/pyodide.asm.mjs",
+          "pyodide/pyodide.asm.wasm",
+          "pyodide/pyodide.mjs",
+          "pyodide/python_stdlib.zip"
+        ]
+      },
+      "bundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/card-trick.ts": "98903cfdd4abe358b257c3c1f9fa863a1f14622cc981c1c6a5ec6577b9305084"
+      },
+      "killed": true
+    }
+  ],
+  "restoredPassed": 7,
+  "restored": true,
+  "allKilled": true,
+  "restoredBundle": {
+    "sha256": "e573388188de50ee5b61641963cc4a586380c91b01e76dca8f9dcea6bdfcc6d4",
+    "entry": "assets/index-zfsxclTH.js",
+    "files": [
+      "assets/index-CjTBn5i2.css",
+      "assets/index-zfsxclTH.js",
+      "assets/runtime-DVIHKra9.js",
+      "card-trick-python-kit.zip",
+      "index.html",
+      "pyodide/pyodide-lock.json",
+      "pyodide/pyodide.asm.mjs",
+      "pyodide/pyodide.asm.wasm",
+      "pyodide/pyodide.mjs",
+      "pyodide/python_stdlib.zip"
+    ]
+  }
+}
