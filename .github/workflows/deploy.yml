@@ -59,6 +59,8 @@ jobs:
       - run: npm ci
       - name: Unit tests (Vitest, incl. the protocol KATs)
         run: npm test
+      - name: Python Challenge kit
+        run: npm run test:python
       - name: Build (typecheck gates the build)
         run: npm run build
       - name: Install Playwright browser

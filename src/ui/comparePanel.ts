@@ -15,6 +15,7 @@
 
 import { UNIFORM_CUT } from '../cards/shuffle.js';
 import { bobLeak, excessLeakageBits } from '../cards/analysis.js';
+import { readingHref } from '../reading.js';
 import {
   TERMS,
   clear,
@@ -583,7 +584,7 @@ function scopeSection(): HTMLElement {
         'p',
         {},
         'None of it is implemented here on purpose: a second runnable protocol would split attention before the five-card lesson has landed. Alexander Koch’s ',
-        extLink('https://eprint.iacr.org/2018/951', 'The Landscape of Optimal Card-based Protocols'),
+        extLink(readingHref('landscape'), 'The Landscape of Optimal Card-based Protocols'),
         ' is the map if you want to go further — it collects the card-minimal protocols, the shuffle restrictions they need, and the lower bounds on the number of cards.',
       ),
     ),

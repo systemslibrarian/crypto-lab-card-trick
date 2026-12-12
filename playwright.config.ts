@@ -51,6 +51,11 @@ export default defineConfig({
       use: { ...devices['Pixel 5'] },
     },
     {
+      name: 'challenge',
+      testMatch: /(student-challenge|reading)\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       name: 'flows-firefox',
       testMatch: /flows\.spec\.ts/,
       use: { ...devices['Desktop Firefox'] },

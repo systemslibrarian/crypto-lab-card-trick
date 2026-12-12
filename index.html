@@ -188,6 +188,10 @@
         </aside>
       </div>
 
+      <p class="challenge-callout">
+        <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+      </p>
+
       <!-- The five exhibits are one argument, so the strip reads as a lesson path:
            perform it, prove it is correct, prove it is private, break the assumption it
            rests on, then place it beside how computers do the same job. The visible
@@ -200,6 +204,7 @@
           <button class="tab-btn" role="tab" id="tab-leak" aria-selected="false" aria-controls="panel-leak" data-panel="leak" tabindex="-1" aria-label="Privacy — what the revealed row gives away">Privacy</button>
           <button class="tab-btn" role="tab" id="tab-break" aria-selected="false" aria-controls="panel-break" data-panel="break" tabindex="-1" aria-label="Break it — make the dealer sloppy">Break it</button>
           <button class="tab-btn" role="tab" id="tab-compare" aria-selected="false" aria-controls="panel-compare" data-panel="compare" tabindex="-1" aria-label="Compare — cards against circuits">Compare</button>
+          <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-panel="challenge" tabindex="-1" aria-label="Challenge — write and measure a Python distinguisher">Challenge</button>
         </div>
         <div id="tour-host"></div>
       </nav>
@@ -210,7 +215,10 @@
         <section id="panel-leak" class="panel" role="tabpanel" aria-labelledby="tab-leak" tabindex="0" hidden></section>
         <section id="panel-break" class="panel" role="tabpanel" aria-labelledby="tab-break" tabindex="0" hidden></section>
         <section id="panel-compare" class="panel" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden></section>
+        <section id="challenge" class="panel challenge-host" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden></section>
       </main>
+
+      <section id="lecture-reading" aria-label="Further reading"></section>
 
       <footer class="scripture-footer">
         <p class="footer-links">

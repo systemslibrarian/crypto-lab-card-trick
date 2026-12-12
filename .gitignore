@@ -3,6 +3,8 @@ dist/
 playwright-report/
 test-results/
 .DS_Store
+__pycache__/
+*.py[cod]
 
 # Fleet-wide build spec and the demo brief — local working docs, not part of the demo
 CRYPTO-LAB-TEMPLATE*.md

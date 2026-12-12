@@ -4,7 +4,8 @@
 
 Two players compute the AND of their secret bits using five physical playing cards — no
 electronics, no computational assumptions, security from shuffle indistinguishability
-alone.
+alone. The Challenge lets students write a Python distinguisher and measure exactly how
+uniform, four-depth and lazy secret cuts change what Bob can infer about Alice's bit.
 
 ---
 
@@ -59,7 +60,7 @@ protocol that computes one gate for two people at the same table.
 
 ## Exhibits
 
-The five exhibits are one argument, and the tab strip reads as its lesson path:
+The five lesson exhibits are one argument, and the tab strip reads as its lesson path:
 **perform it → prove it is correct → prove it is private → break the assumption →
 compare the models.** A *Guided mode* control walks them in order; it is off by
 default and puts your hands on the first control rather than merely selecting a tab.
@@ -92,6 +93,9 @@ default and puts your hands on the first control rather than merely selecting a 
    illustration rather than a measurement. Closes with three conclusions that each point
    back at something you did on the page, an applied transfer question, where the
    research went next, and the Cipher Museum's Solitaire cipher as a contrast.
+6. **Challenge** — write `def adversary(oracle) -> int:` in Python. Compare the
+   revealed row's posterior weight under Alice's two possible layouts, then measure
+   the exact 1/2, 5/8 and 1 success predictions for the three public dealer models.
 
 ---
 
@@ -131,6 +135,8 @@ You can:
   cut is random and useless.
 - Play Bob and compare your observed score with the best expected success rate for the chosen dealer. A secret uniform cut gives Bob 50% when he holds 0 and Alice’s bit is fair.
 - Compare the whole thing with a garbled circuit as the attacker's budget grows.
+- Write and run a Python distinguisher in the browser, or download the matching
+  dependency-free Python kit for home practice.
 
 ---
 
@@ -178,10 +184,34 @@ npm run dev        # http://localhost:5173/crypto-lab-card-trick/
 
 ```bash
 npm test           # unit tests, incl. the protocol KATs
+npm run test:python # dependency-free Challenge kit
 npm run build      # typecheck + production build
 npm run test:a11y  # WCAG 2.1 A/AA gate in the dark theme at two widths + Chromium flows
 npm run test:e2e:all   # every flow across Chromium, Firefox and WebKit
 ```
+
+The downloadable `python/` kit contains `oracle.py`, `run_game.py`, starters,
+solutions, shared browser/Python fixtures and its own tests. It mirrors the browser's
+fresh-bit, fresh-cut game and reports success, signed advantage and Wilson intervals.
+
+---
+
+## Primary Sources
+
+- **Perform and Correctness:** Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone,
+  “The Five-Card Trick Can Be Done with Four Cards,” *Lecture Notes in Computer
+  Science*, 2012, pp. 598–606 —
+  [doi:10.1007/978-3-642-34961-4_36](https://doi.org/10.1007/978-3-642-34961-4_36).
+- **Perform and Correctness:** Alexander Koch, Stefan Walzer and Kevin Härtel,
+  “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” *Lecture
+  Notes in Computer Science*, 2015, pp. 783–807 —
+  [doi:10.1007/978-3-662-48797-6_32](https://doi.org/10.1007/978-3-662-48797-6_32).
+- **Break it and Challenge:** Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a
+  Card-Based Protocol Under Repeated Biased Shuffles,” *arXiv*, 2025 —
+  [doi:10.48550/arxiv.2511.05111](https://doi.org/10.48550/arxiv.2511.05111).
+- **Compare:** Alexander Koch, “The Landscape of Optimal Card-based Protocols,”
+  *Cryptology ePrint Archive*, Report 2018/951, 2018 —
+  [official source (no DOI)](https://eprint.iacr.org/2018/951).
 
 ---
 
@@ -204,7 +234,7 @@ npm run test:e2e:all   # every flow across Chromium, Firefox and WebKit
 
 ## Build & Verify
 
-**139 unit tests** (Vitest), all passing:
+**149 unit tests** (Vitest), all passing:
 
 | File | Tests | What it checks |
 | --- | --- | --- |
@@ -213,6 +243,8 @@ npm run test:e2e:all   # every flow across Chromium, Firefox and WebKit
 | `src/cards/analysis.test.ts` | 45 | Reveal distributions, total variation, the closed form TV(w, w∘τ³), leakage in bits, posteriors, the observer's advantage, and the row-by-row evidence view — including 200 randomised distributions checking that only the uniform cut leaks nothing, and a check that the evidence rows sum back to exactly the headline advantage. |
 | `src/cards/necklace.test.ts` | 15 | The orbit partition: two blocks of five, closed under the cut, constant output within a block. |
 | `src/cards/shuffle.test.ts` | 21 | Rejection sampling discards the six byte values 250–255, so the 250 that remain map evenly onto the five cuts; the weighted sampler never returns an unweighted depth and never silently falls back to "no cut". |
+| `src/challenge/card-trick.test.ts` | 7 | Shared browser/Python fixtures, exact optimal rates, hidden-bit and cut sampling, public-view schema, fail-closed oracle behavior and kit alignment. |
+| `src/reading.test.ts` | 3 | Pinned DOI/official-source order, real exhibit identifiers, decimal-safe Challenge notes and README synchronization. |
 
 **Known-answer tests.** den Boer's protocol is physical, so no vector file exists to
 download. `src/cards/vectors.ts` is the honest equivalent: the **entire** input/output
@@ -221,7 +253,8 @@ paper's construction, importing nothing from the implementation, plus the two or
 four hand-derived leakage figures. The *Why It Works* exhibit re-runs that comparison in
 the browser and shows the result.
 
-**30 end-to-end scenarios** run in Chromium at desktop and mobile widths, in Firefox,
+The existing **30 exhibit end-to-end scenarios**, plus the Challenge and Further reading
+browser gates, run in Chromium at desktop and mobile widths; the original exhibit flows also run in Firefox,
 and in WebKit. These Playwright checks gate the deployment and assert that each exhibit renders
 its result, that the leak/no-leak semantics reach the DOM, and that no exhibit scrolls the
 page sideways at 320px or at 200% zoom. One of them is a layout guard with teeth: **a

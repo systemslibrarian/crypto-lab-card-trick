@@ -1,4 +1,5 @@
 import './style.css';
+import 'crypto-lab-hidden-bit/experiments/style.css';
 import { note, panelIntro, verdict } from './ui/dom.js';
 import { type PanelKey, createTour } from './ui/tour.js';
 import { renderProtocolPanel } from './ui/protocolPanel.js';
@@ -6,6 +7,8 @@ import { renderWhyPanel } from './ui/whyPanel.js';
 import { renderLeakPanel } from './ui/leakPanel.js';
 import { renderBreakPanel } from './ui/breakPanel.js';
 import { renderComparePanel } from './ui/comparePanel.js';
+import { mountCardTrickChallenge } from './student-challenge.js';
+import { readingSectionMarkup } from './reading.js';
 
 const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   protocol: renderProtocolPanel,
@@ -13,12 +16,13 @@ const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   leak: renderLeakPanel,
   break: renderBreakPanel,
   compare: renderComparePanel,
+  challenge: mountCardTrickChallenge,
 };
 
 const rendered = new Set<PanelKey>();
 
 function panelEl(key: PanelKey): HTMLElement {
-  return document.getElementById(`panel-${key}`) as HTMLElement;
+  return document.getElementById(key === 'challenge' ? 'challenge' : `panel-${key}`) as HTMLElement;
 }
 
 /**
@@ -90,7 +94,26 @@ function start(): void {
   selectTab('protocol', false);
   const host = document.getElementById('tour-host');
   if (host) tour.mount(host);
+
+  const reading = document.getElementById('lecture-reading');
+  if (reading) {
+    const documentFragment = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
+    reading.replaceChildren(...Array.from(documentFragment.body.childNodes));
+  }
+
+  activateChallengeHash();
 }
+
+const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
+function activateChallengeHash(): void {
+  const sharedProgram = location.hash.startsWith('#share=');
+  if (!sharedProgram && !challengeHashes.has(location.hash)) return;
+  selectTab('challenge', false);
+  if (!sharedProgram && location.hash !== '#challenge') history.replaceState(null, '', '#challenge');
+  requestAnimationFrame(() => panelEl('challenge').scrollIntoView({ block: 'start' }));
+}
+
+window.addEventListener('hashchange', activateChallengeHash);
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', start);

@@ -8,16 +8,19 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:watch": "vitest",
-    "test:a11y": "playwright test --project=a11y --project=flows-desktop --project=flows-mobile",
+    "test:a11y": "playwright test --project=a11y --project=flows-desktop --project=flows-mobile --project=challenge",
     "test:e2e": "playwright test --project=flows-desktop --project=flows-mobile",
     "test:axe": "playwright test --project=a11y",
-    "test:e2e:all": "playwright test"
+    "test:e2e:all": "playwright test",
+    "test:student-mutations": "node mutations/check-student-challenge.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "crypto-lab-hidden-bit": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "typescript": "~7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"

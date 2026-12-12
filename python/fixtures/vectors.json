@@ -1,0 +1,44 @@
+[
+  {
+    "name": "uniform-alice-zero-no-cut",
+    "mode": "uniform",
+    "bit": 0,
+    "shift": 0,
+    "view": { "row": "HSHSH", "cut_weights": [1, 1, 1, 1, 1], "bob_bit": 0 }
+  },
+  {
+    "name": "uniform-alice-one-cut-three",
+    "mode": "uniform",
+    "bit": 1,
+    "shift": 3,
+    "view": { "row": "SHSHH", "cut_weights": [1, 1, 1, 1, 1], "bob_bit": 0 }
+  },
+  {
+    "name": "four-depth-alice-zero-cut-two",
+    "mode": "almost",
+    "bit": 0,
+    "shift": 2,
+    "view": { "row": "HSHHS", "cut_weights": [1, 1, 1, 1, 0], "bob_bit": 0 }
+  },
+  {
+    "name": "four-depth-alice-one-cut-one",
+    "mode": "almost",
+    "bit": 1,
+    "shift": 1,
+    "view": { "row": "HHSHS", "cut_weights": [1, 1, 1, 1, 0], "bob_bit": 0 }
+  },
+  {
+    "name": "lazy-alice-zero-cut-one",
+    "mode": "lazy",
+    "bit": 0,
+    "shift": 1,
+    "view": { "row": "SHSHH", "cut_weights": [1, 1, 0, 0, 0], "bob_bit": 0 }
+  },
+  {
+    "name": "lazy-alice-one-no-cut",
+    "mode": "lazy",
+    "bit": 1,
+    "shift": 0,
+    "view": { "row": "SHHSH", "cut_weights": [1, 1, 0, 0, 0], "bob_bit": 0 }
+  }
+]

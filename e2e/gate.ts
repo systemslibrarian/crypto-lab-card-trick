@@ -237,16 +237,16 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // Every panel is rendered lazily by `src/main.ts` into an empty `<section>`,
   // so a navigation that resolves proves nothing.
-  await expect(page.locator('.tab-btn')).toHaveCount(5);
+  await expect(page.locator('.tab-btn')).toHaveCount(6);
   await expect(page.locator('#panel-protocol .stage')).toBeVisible();
 
   // Defaults, asserted:
-  //  - exactly one exhibit is selected, and the other four are really hidden
+  //  - exactly one exhibit is selected, and the other five are really hidden
   //    rather than merely unfocused;
   await expect(page.locator('#tab-protocol')).toHaveAttribute('aria-selected', 'true');
-  for (const key of ['why', 'leak', 'break', 'compare']) {
+  for (const key of ['why', 'leak', 'break', 'compare', 'challenge']) {
     await expect(page.locator(`#tab-${key}`)).toHaveAttribute('aria-selected', 'false');
-    await expect(page.locator(`#panel-${key}`)).toBeHidden();
+    await expect(page.locator(key === 'challenge' ? '#challenge' : `#panel-${key}`)).toBeHidden();
   }
   //  - the stage arrives face down, so the first scan measures the card BACKS;
   await expect(page.locator('#stage-reveal')).toHaveText('Cut and reveal');

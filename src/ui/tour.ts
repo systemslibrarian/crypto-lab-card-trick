@@ -16,10 +16,10 @@
 
 import { clear, h, resetPredictions, scrollIntoCentre, srOnly } from './dom.js';
 
-export type PanelKey = 'protocol' | 'why' | 'leak' | 'break' | 'compare';
+export type PanelKey = 'protocol' | 'why' | 'leak' | 'break' | 'compare' | 'challenge';
 
 interface Stop {
-  key: PanelKey;
+  key: Exclude<PanelKey, 'challenge'>;
   label: string;
   blurb: string;
   /** The one control this stop wants the learner's hands on. */

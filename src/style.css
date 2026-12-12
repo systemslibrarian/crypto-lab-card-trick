@@ -243,10 +243,20 @@ body {
   cursor: pointer;
 }
 .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+.tab-btn:hover { border-color: var(--text-dim); }
 .tab-btn.active { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .tab-btn.tab-done { color: var(--ok-text); }
 .tab-btn.tab-done.active { color: var(--accent-ink); }
 .tab-tick { font-weight: 700; }
+
+/* The fleet entry is deliberately slim: this lab's first complete card row and
+   primary action are both guarded to remain inside a 390×844 first viewport. */
+#app > .challenge-callout {
+  padding: 0.4rem 0.75rem;
+  margin: 0.35rem 0 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
 
 /* ---------- the stage: the first screen does the teaching ----------
    Unframed on purpose. Everything below is explanation; this is the thing being
@@ -1053,7 +1063,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
      point of the stage. The 44px touch targets are deliberately NOT among them. */
   .tabs { margin: 0.2rem 0 0.5rem; }
   .tab-btn { font-size: 0.84rem; padding: 0.4rem 0.6rem; }
-  .tab-list { gap: 0.3rem; padding-bottom: 0.35rem; }
+  .tab-list { flex-wrap: nowrap; gap: 0.3rem; padding-bottom: 0.35rem; overflow-x: auto; }
+  .tab-btn { flex: 0 0 auto; }
   .tour-invite { margin-top: 0.35rem; gap: 0.5rem; }
   .tour-invite-hint { display: none; }
   .stage-bit-label { font-size: 0.84rem; }
