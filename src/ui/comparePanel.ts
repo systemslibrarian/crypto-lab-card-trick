@@ -366,7 +366,7 @@ const ROWS: readonly CompareRow[] = [
   {
     question: 'Does a quantum computer change anything?',
     cards: 'No. There is no problem to solve faster.',
-    circuit: 'Symmetric-key security roughly halves against Grover; the key sizes are chosen accordingly.',
+    circuit: 'Quantum computers already exist. Q-Day would require one able to compromise deployed public-key systems. Symmetric keys face a different risk, and an idealized search speedup alone gives no practical running time.',
   },
   {
     question: 'What can it compute?',
