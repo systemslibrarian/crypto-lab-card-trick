@@ -366,7 +366,7 @@ const ROWS: readonly CompareRow[] = [
   {
     question: 'Does a quantum computer change anything?',
     cards: 'No. There is no problem to solve faster.',
-    circuit: 'Quantum computers already exist. Q-Day would require one able to compromise deployed public-key systems. Symmetric keys face a different risk, and an idealized search speedup alone gives no practical running time.',
+    circuit: 'Quantum computers already exist. Fault tolerance keeps errors in check during a calculation. Q-Day would require enough capacity and speed to break a deployed public-key system in practice. Symmetric keys face a different risk, and an idealized search speedup alone gives no practical running time.',
   },
   {
     question: 'What can it compute?',
