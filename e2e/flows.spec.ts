@@ -396,12 +396,15 @@ test.describe('the page as a whole', () => {
 
   test('the tabs read as a lesson path but keep their full accessible names', async ({ page }) => {
     await page.goto('.');
-    await expect(page.locator('#tab-protocol')).toHaveText('Perform');
+    // The exhibit strip numbers each cell; the number is aria-hidden, so the
+    // accessible name is still the full title alone.
+    await expect(page.locator('#tab-protocol')).toHaveText('01 Perform');
+    await expect(page.locator('#tab-protocol .exhibit-strip-num')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('#tab-protocol')).toHaveAttribute(
       'aria-label',
       /Perform it .* protocol/,
     );
-    await expect(page.locator('#tab-break')).toHaveText('Break it');
+    await expect(page.locator('#tab-break')).toHaveText('04 Break it');
   });
 
   test('guided mode is a control, walks the path, and focuses the first action', async ({ page }) => {
