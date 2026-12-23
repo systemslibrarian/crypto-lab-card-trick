@@ -1,85 +1,78 @@
 import {
-  readingEntries,
-  renderReadingSection,
   withReadingNotes,
   type ReadingData,
+  type ReadingPaper,
   type StudentExerciseCard,
 } from 'crypto-lab-hidden-bit/experiments';
+import readingList from './reading.json';
 
-/** Relevant library sections were read before these notes were written.
- * DOI metadata was verified on 12 December 2026, using DataCite after Crossref
- * returned 404 for the arXiv DOI. */
-export const READING_DATA = {
-  papers: {
-    fourCard: {
-      doi: '10.1007/978-3-642-34961-4_36',
-      cite:
-        'Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606',
-      short: 'Mizuki, Kumamoto and Sone (2012)',
-      library: 'CL16053',
-      checkedUtc: '2026-12-12',
-    },
-    minimal: {
-      doi: '10.1007/978-3-662-48797-6_32',
-      cite:
-        'Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807',
-      short: 'Koch, Walzer and Härtel (2015)',
-      library: 'EP2015-0865',
-      checkedUtc: '2026-12-12',
-    },
-    repeated: {
-      doi: '10.48550/arxiv.2511.05111',
-      cite:
-        'Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025',
-      short: 'Kim and Cetinkaya (2025)',
-      library: 'ARX-2511.05111v1',
-      checkedUtc: '2026-12-12',
-    },
-    landscape: {
-      url: 'https://eprint.iacr.org/2018/951',
-      cite:
-        'Alexander Koch, “The Landscape of Optimal Card-based Protocols,” Cryptology ePrint Archive, Report 2018/951, 2018',
-      short: 'Koch (IACR ePrint 2018/951)',
-      library: 'EP2018-0951',
-      checkedUtc: '2026-12-12',
-    },
-  },
-  exhibits: {
-    'panel-protocol': [
-      { paper: 'fourCard', why: 'Section 1.1 and the protocol show how the later four-card construction changes both the shuffle and read-off rather than merely shrinking this five-card cut.' },
-      { paper: 'minimal', why: 'The construction and lower-bound sections distinguish committed-format protocols from this open-reveal five-card procedure.' },
-    ],
-    'panel-break': [
-      { paper: 'repeated', why: 'Sections 2–4 state the fair-input, fixed-player and repeated biased-shuffle model needed to interpret biased-cut leakage.' },
-    ],
-    'panel-compare': [
-      { paper: 'landscape', why: 'The introduction and Table 1 compare card count, runtime and shuffle restrictions across optimal committed-format protocols.' },
-    ],
-    challenge: [
-      { paper: 'repeated', why: 'The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers.' },
-    ],
-  },
-  labels: {
-    'panel-protocol': 'Perform and Correctness',
-    'panel-break': 'Break it',
-    'panel-compare': 'Compare',
-    challenge: 'Challenge',
-  },
-} as const satisfies ReadingData;
-
-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
-  return withReadingNotes(READING_DATA, id, card);
+/** One record of src/reading.json, the page's Further reading list. That list is written into
+ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). */
+export interface ReadingRecord {
+  readonly label: string;
+  readonly citation: string;
+  readonly doi: string | null;
+  readonly catalogId: string | null;
+  readonly checkedUtc: string;
+  readonly officialSource?: string;
+  readonly linkLabel?: string;
+  readonly noDoiReason?: string;
+  readonly note: string;
 }
 
-export function readingSectionMarkup(): string {
-  return renderReadingSection(READING_DATA);
+export const READING_LIST: readonly ReadingRecord[] = readingList;
+
+/** Further reading entries that the page also cites from inside an exhibit, by the names the
+ * exhibits use, and the short name each card link shows. */
+const SOURCES = {
+  repeated: { key: '10.48550/arxiv.2511.05111', short: 'Kim and Cetinkaya (2025)' },
+  landscape: { key: 'https://eprint.iacr.org/2018/951', short: 'Koch (IACR ePrint 2018/951)' },
+} as const;
+type SourceName = keyof typeof SOURCES;
+
+const keyOf = (record: ReadingRecord): string => record.doi ?? record.officialSource ?? '';
+
+function recordFor(name: SourceName): ReadingRecord {
+  const { key } = SOURCES[name];
+  const record = READING_LIST.find((entry) => keyOf(entry) === key);
+  if (!record) throw new Error(`An exhibit cites ${key}, which is not in src/reading.json.`);
+  return record;
 }
 
-export function readingSources() {
-  return readingEntries(READING_DATA);
+function paperFromList(name: SourceName): ReadingPaper {
+  const record = recordFor(name);
+  return {
+    ...(record.doi ? { doi: record.doi } : { url: record.officialSource }),
+    cite: record.citation.replace(/\.$/, ''),
+    short: SOURCES[name].short,
+    library: record.catalogId ?? SOURCES[name].key,
+    checkedUtc: record.checkedUtc,
+  };
 }
 
-export function readingHref(id: keyof typeof READING_DATA.papers): string {
-  const paper = READING_DATA.papers[id];
-  return 'doi' in paper ? `https://doi.org/${paper.doi}` : paper.url;
+/** Exhibit id (an element id on the page) to the Further reading entries its panel cites. Each
+ * sentence is also the "Challenge:" part of that entry's note in src/reading.json. */
+export const EXHIBIT_NOTES = {
+  challenge: [
+    {
+      paper: 'repeated',
+      why: 'The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers.',
+    },
+  ],
+} as const;
+
+const EXHIBIT_READING: ReadingData = {
+  papers: { repeated: paperFromList('repeated') },
+  exhibits: EXHIBIT_NOTES,
+  labels: {},
+};
+
+export function withReading(id: keyof typeof EXHIBIT_NOTES, card: StudentExerciseCard): StudentExerciseCard {
+  return withReadingNotes(EXHIBIT_READING, id, card);
+}
+
+/** The link an exhibit uses for a Further reading entry: its DOI, or its official source. */
+export function readingHref(name: SourceName): string {
+  const record = recordFor(name);
+  return record.doi ? `https://doi.org/${record.doi}` : record.officialSource!;
 }

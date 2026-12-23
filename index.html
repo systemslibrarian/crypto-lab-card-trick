@@ -218,15 +218,41 @@
         <section id="challenge" class="panel challenge-host" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden></section>
       </main>
 
-      <section id="lecture-reading" aria-label="Further reading"></section>
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Perform and Correctness — the original protocol.</strong> Bert den Boer, “More Efficient Match-Making and Satisfiability The Five Card Trick,” Lecture Notes in Computer Science (EUROCRYPT ’89), 1990, pp. 208–217. <a href="https://doi.org/10.1007/3-540-46885-4_23" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46885-4_23</a>. Perform and Correctness: The EUROCRYPT ’89 paper that introduced the five-card trick, in which two players learn the AND of their secret bits from five cards with identical backs and one random cut; Perform runs that protocol, Correctness and Privacy check it, and Break it attacks the cut.</li>
+      <li><strong>Perform and Correctness.</strong> Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606. <a href="https://doi.org/10.1007/978-3-642-34961-4_36" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-34961-4_36</a>. Perform and Correctness: Section 1.1 and the protocol show how the later four-card construction changes both the shuffle and read-off rather than merely shrinking this five-card cut.</li>
+      <li><strong>Perform and Correctness.</strong> Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807. <a href="https://doi.org/10.1007/978-3-662-48797-6_32" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-48797-6_32</a>. Perform and Correctness: The construction and lower-bound sections distinguish committed-format protocols from this open-reveal five-card procedure.</li>
+      <li><strong>Break it, Challenge.</strong> Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025. <a href="https://doi.org/10.48550/arxiv.2511.05111" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2511.05111</a>. Break it: Sections 2–4 state the fair-input, fixed-player and repeated biased-shuffle model needed to interpret biased-cut leakage. Challenge: The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers.</li>
+      <li><strong>Break it — players who deviate.</strong> Alexander Koch and Stefan Walzer, “Foundations for Actively Secure Card-Based Cryptography,” 10th International Conference on Fun with Algorithms (FUN 2021), LIPIcs 157, 2020, pp. 17:1–17:23. <a href="https://doi.org/10.4230/LIPIcs.FUN.2021.17" target="_blank" rel="noopener noreferrer">doi:10.4230/LIPIcs.FUN.2021.17</a>. Break it: This page assumes honest-but-curious players and a dealer both trust to cut fairly; the paper drops that disclaimer for players who deviate from the protocol, and shows how uniform closed shuffles, the class a uniform random cut belongs to, can be carried out in an actively secure way with a linear number of helping cards.</li>
+      <li><strong>Compare — the computational route.</strong> Oded Goldreich, Silvio Micali and Avi Wigderson, “How to Play ANY Mental Game,” Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC ’87), 1987, pp. 218–229. <a href="https://doi.org/10.1145/28395.28420" target="_blank" rel="noopener noreferrer">doi:10.1145/28395.28420</a>. Compare: Where the cards compute one AND gate for two players, this paper gives a polynomial-time way to turn any game with any number of players into a protocol that leaks no partial information provided most players are honest, the general result on the computational side of the Compare table.</li>
+      <li><strong>Compare.</strong> Alexander Koch, “The Landscape of Optimal Card-based Protocols,” Cryptology ePrint Archive, Report 2018/951, 2018. <a href="https://eprint.iacr.org/2018/951" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Compare: The introduction and Table 1 compare card count, runtime and shuffle restrictions across optimal committed-format protocols.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-garbled-gate/">Garbled Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ot-gate/">OT Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">Shamir Gate</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
       <footer class="scripture-footer">
         <p class="footer-links">
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-garbled-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-garbled-gate</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-ot-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-ot-gate</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/" target="_blank" rel="noopener noreferrer">crypto-lab-otp-vault</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-shamir-gate</a> ·
+          Cards the other way round, as a hand cipher:
           <a href="https://ciphermuseum.com/ciphers/solitaire.html" target="_blank" rel="noopener noreferrer">Cipher Museum: Solitaire</a>
         </p>
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>

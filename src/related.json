@@ -1,0 +1,18 @@
+[
+  {
+    "id": "garbled-gate",
+    "title": "Garbled Gate"
+  },
+  {
+    "id": "ot-gate",
+    "title": "OT Gate"
+  },
+  {
+    "id": "otp-vault",
+    "title": "OTP Vault"
+  },
+  {
+    "id": "shamir-gate",
+    "title": "Shamir Gate"
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title and first author match the Master Catalog row (a row that holds an ePrint version gives the ePrint year). No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1007/3-540-46885-4_23",
+      "title": "More Efficient Match-Making and Satisfiability The Five Card Trick",
+      "authors": [
+        "Bert den Boer"
+      ],
+      "year": 1990,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "208-217",
+      "catalogId": "CL22010",
+      "catalogNote": "Title, year 1990 and first author Bert den Boer match Master Catalog row CL22010 (EUROCRYPT ’89, proceedings published 1990).",
+      "abstractNote": "OpenAlex has no abstract for this paper. The note keeps to its title and to the protocol as this page builds it; the arXiv paper by Kim and Cetinkaya (in this list) describes den Boer’s original trick the same way: two players, cards with identical backs, the AND of their bits, one random cut.",
+      "citation": "Bert den Boer, “More Efficient Match-Making and Satisfiability The Five Card Trick,” Lecture Notes in Computer Science (EUROCRYPT ’89), 1990, pp. 208–217.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46885-4_23",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-642-34961-4_36",
+      "title": "The Five-Card Trick Can Be Done with Four Cards",
+      "authors": [
+        "Takaaki Mizuki",
+        "Michihito Kumamoto",
+        "Hideaki Sone"
+      ],
+      "year": 2012,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "598-606",
+      "catalogId": "CL16053",
+      "catalogNote": "Title, year 2012 and first author Takaaki Mizuki match Master Catalog row CL16053.",
+      "abstractNote": "Existing entry (checked 2026-12-12); OpenAlex has no abstract. Citation and note unchanged.",
+      "citation": "Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-34961-4_36",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-662-48797-6_32",
+      "title": "Card-Based Cryptographic Protocols Using a Minimal Number of Cards",
+      "authors": [
+        "Alexander Koch",
+        "Stefan Walzer",
+        "Kevin Härtel"
+      ],
+      "year": 2015,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "783-807",
+      "catalogId": "EP2015-0865",
+      "catalogNote": "Title, year 2015 and first author Alexander Koch match Master Catalog row EP2015-0865.",
+      "abstractNote": "Existing entry (checked 2026-12-12); OpenAlex has no abstract. Citation and note unchanged.",
+      "citation": "Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-48797-6_32",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.48550/arxiv.2511.05111",
+      "title": "Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles",
+      "authors": [
+        "Do Hyun Kim",
+        "Ahmet Cetinkaya"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "publisher": "arXiv",
+      "catalogId": "ARX-2511.05111v1",
+      "catalogNote": "Title, year 2025 and first author Do Hyun Kim match Master Catalog row ARX-2511.05111v1. OpenAlex lists no published version, so the arXiv DOI stays.",
+      "abstractNote": "Existing entry (checked 2026-12-12). The OpenAlex abstract analyses den Boer’s five-card trick under a biased random cut and gives the conditional probabilities of one player’s guess of the other’s bit, which is what the Break it and Challenge notes say.",
+      "citation": "Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2511.05111",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.4230/LIPIcs.FUN.2021.17",
+      "title": "Foundations for Actively Secure Card-Based Cryptography",
+      "authors": [
+        "Alexander Koch",
+        "Stefan Walzer"
+      ],
+      "year": 2020,
+      "venue": "Leibniz international proceedings in informatics",
+      "pages": "17:1-17:23",
+      "catalogId": "EP2017-0423",
+      "catalogNote": "Title and first author Alexander Koch match Master Catalog row EP2017-0423, which holds the IACR ePrint 2017/423 version (no DOI) and so gives the ePrint year 2017; OpenAlex gives this DOI for the published FUN 2021 version, LIPIcs volume 157, dated 2020.",
+      "abstractNote": "The OpenAlex abstract: card-based protocols usually carry an honest-but-curious disclaimer; the paper treats active attackers who deviate from the protocol and shows that uniform closed shuffles, which pick a permutation uniformly from a permutation group, can be implemented with a linear number of helping cards in an actively secure way.",
+      "citation": "Alexander Koch and Stefan Walzer, “Foundations for Actively Secure Card-Based Cryptography,” 10th International Conference on Fun with Algorithms (FUN 2021), LIPIcs 157, 2020, pp. 17:1–17:23.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.4230/LIPIcs.FUN.2021.17",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/28395.28420",
+      "title": "How to play ANY mental game",
+      "authors": [
+        "Oded Goldreich",
+        "Silvio Micali",
+        "Avi Wigderson"
+      ],
+      "year": 1987,
+      "venue": "ACM Symposium on Theory of Computing (STOC)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "218-229",
+      "catalogId": "CL10435",
+      "catalogNote": "Title, year 1987 and first author Oded Goldreich match Master Catalog row CL10435.",
+      "abstractNote": "The OpenAlex abstract: a polynomial-time algorithm that turns the description of any game with incomplete information and any number of players into a protocol that leaks no partial information, provided the majority of the players is honest, in complexity-based cryptography.",
+      "citation": "Oded Goldreich, Silvio Micali and Avi Wigderson, “How to Play ANY Mental Game,” Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC ’87), 1987, pp. 218–229.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/28395.28420",
+      "checkedUtc": "2026-12-23"
+    }
+  ]
+}

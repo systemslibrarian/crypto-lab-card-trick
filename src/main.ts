@@ -8,7 +8,6 @@ import { renderLeakPanel } from './ui/leakPanel.js';
 import { renderBreakPanel } from './ui/breakPanel.js';
 import { renderComparePanel } from './ui/comparePanel.js';
 import { mountCardTrickChallenge } from './student-challenge.js';
-import { readingSectionMarkup } from './reading.js';
 
 const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   protocol: renderProtocolPanel,
@@ -94,12 +93,6 @@ function start(): void {
   selectTab('protocol', false);
   const host = document.getElementById('tour-host');
   if (host) tour.mount(host);
-
-  const reading = document.getElementById('lecture-reading');
-  if (reading) {
-    const documentFragment = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
-    reading.replaceChildren(...Array.from(documentFragment.body.childNodes));
-  }
 
   activateChallengeHash();
 }

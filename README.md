@@ -228,37 +228,40 @@ Wilson interval, and the guesses for each of Alice's bits.
 
 ## Primary Sources
 
-- **Perform and Correctness:** Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone,
-  “The Five-Card Trick Can Be Done with Four Cards,” *Lecture Notes in Computer
-  Science*, 2012, pp. 598–606 —
-  [doi:10.1007/978-3-642-34961-4_36](https://doi.org/10.1007/978-3-642-34961-4_36).
-- **Perform and Correctness:** Alexander Koch, Stefan Walzer and Kevin Härtel,
-  “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” *Lecture
-  Notes in Computer Science*, 2015, pp. 783–807 —
-  [doi:10.1007/978-3-662-48797-6_32](https://doi.org/10.1007/978-3-662-48797-6_32).
-- **Break it and Challenge:** Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a
-  Card-Based Protocol Under Repeated Biased Shuffles,” *arXiv*, 2025 —
-  [doi:10.48550/arxiv.2511.05111](https://doi.org/10.48550/arxiv.2511.05111).
-- **Compare:** Alexander Koch, “The Landscape of Optimal Card-based Protocols,”
-  *Cryptology ePrint Archive*, Report 2018/951, 2018 —
-  [official source (no DOI)](https://eprint.iacr.org/2018/951).
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Perform and Correctness — the original protocol.** Bert den Boer, “More Efficient Match-Making and Satisfiability The Five Card Trick,” Lecture Notes in Computer Science (EUROCRYPT ’89), 1990, pp. 208–217. [doi:10.1007/3-540-46885-4_23](https://doi.org/10.1007/3-540-46885-4_23). Perform and Correctness: The EUROCRYPT ’89 paper that introduced the five-card trick, in which two players learn the AND of their secret bits from five cards with identical backs and one random cut; Perform runs that protocol, Correctness and Privacy check it, and Break it attacks the cut.
+- **Perform and Correctness.** Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606. [doi:10.1007/978-3-642-34961-4_36](https://doi.org/10.1007/978-3-642-34961-4_36). Perform and Correctness: Section 1.1 and the protocol show how the later four-card construction changes both the shuffle and read-off rather than merely shrinking this five-card cut.
+- **Perform and Correctness.** Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807. [doi:10.1007/978-3-662-48797-6_32](https://doi.org/10.1007/978-3-662-48797-6_32). Perform and Correctness: The construction and lower-bound sections distinguish committed-format protocols from this open-reveal five-card procedure.
+- **Break it, Challenge.** Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025. [doi:10.48550/arxiv.2511.05111](https://doi.org/10.48550/arxiv.2511.05111). Break it: Sections 2–4 state the fair-input, fixed-player and repeated biased-shuffle model needed to interpret biased-cut leakage. Challenge: The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers.
+- **Break it — players who deviate.** Alexander Koch and Stefan Walzer, “Foundations for Actively Secure Card-Based Cryptography,” 10th International Conference on Fun with Algorithms (FUN 2021), LIPIcs 157, 2020, pp. 17:1–17:23. [doi:10.4230/LIPIcs.FUN.2021.17](https://doi.org/10.4230/LIPIcs.FUN.2021.17). Break it: This page assumes honest-but-curious players and a dealer both trust to cut fairly; the paper drops that disclaimer for players who deviate from the protocol, and shows how uniform closed shuffles, the class a uniform random cut belongs to, can be carried out in an actively secure way with a linear number of helping cards.
+- **Compare — the computational route.** Oded Goldreich, Silvio Micali and Avi Wigderson, “How to Play ANY Mental Game,” Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC ’87), 1987, pp. 218–229. [doi:10.1145/28395.28420](https://doi.org/10.1145/28395.28420). Compare: Where the cards compute one AND gate for two players, this paper gives a polynomial-time way to turn any game with any number of players into a protocol that leaks no partial information provided most players are honest, the general result on the computational side of the Compare table.
+- **Compare.** Alexander Koch, “The Landscape of Optimal Card-based Protocols,” Cryptology ePrint Archive, Report 2018/951, 2018. [Official source (no DOI)](https://eprint.iacr.org/2018/951). Compare: The introduction and Table 1 compare card count, runtime and shuffle restrictions across optimal committed-format protocols.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by
+`npm run reading:write`; `docs/doi-verification.json` holds one bibliographic
+record per DOI.
 
 ---
 
 ## Related Demos
 
-- [crypto-lab-garbled-gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) —
-  the same job done computationally: an encrypted truth table, gate by gate.
-- [crypto-lab-ot-gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) — oblivious
-  transfer, the piece a garbled circuit needs to hand over the right wire label.
-- [crypto-lab-otp-vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/) — the
-  other information-theoretically secure primitive, and the other one with an awkward key.
-- [crypto-lab-shamir-gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) —
-  secret sharing, where below the threshold the shares are again *equally* consistent with
-  every secret.
-- [Cipher Museum: Solitaire](https://ciphermuseum.com/ciphers/solitaire.html) — a deck of
-  cards used the other way round, as a hand cipher. Computationally secure, and with
-  measurable biases found since.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/)
+- [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/)
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
+- [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+Also: [Cipher Museum: Solitaire](https://ciphermuseum.com/ciphers/solitaire.html) — a deck of
+cards used the other way round, as a hand cipher. Computationally secure, and with
+measurable biases found since.
 
 ---
 

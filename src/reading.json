@@ -1,0 +1,61 @@
+[
+  {
+    "label": "Perform and Correctness — the original protocol",
+    "citation": "Bert den Boer, “More Efficient Match-Making and Satisfiability The Five Card Trick,” Lecture Notes in Computer Science (EUROCRYPT ’89), 1990, pp. 208–217.",
+    "doi": "10.1007/3-540-46885-4_23",
+    "catalogId": "CL22010",
+    "checkedUtc": "2026-12-23",
+    "note": "Perform and Correctness: The EUROCRYPT ’89 paper that introduced the five-card trick, in which two players learn the AND of their secret bits from five cards with identical backs and one random cut; Perform runs that protocol, Correctness and Privacy check it, and Break it attacks the cut."
+  },
+  {
+    "label": "Perform and Correctness",
+    "citation": "Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606.",
+    "doi": "10.1007/978-3-642-34961-4_36",
+    "catalogId": "CL16053",
+    "checkedUtc": "2026-12-12",
+    "note": "Perform and Correctness: Section 1.1 and the protocol show how the later four-card construction changes both the shuffle and read-off rather than merely shrinking this five-card cut."
+  },
+  {
+    "label": "Perform and Correctness",
+    "citation": "Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807.",
+    "doi": "10.1007/978-3-662-48797-6_32",
+    "catalogId": "EP2015-0865",
+    "checkedUtc": "2026-12-12",
+    "note": "Perform and Correctness: The construction and lower-bound sections distinguish committed-format protocols from this open-reveal five-card procedure."
+  },
+  {
+    "label": "Break it, Challenge",
+    "citation": "Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025.",
+    "doi": "10.48550/arxiv.2511.05111",
+    "catalogId": "ARX-2511.05111v1",
+    "checkedUtc": "2026-12-12",
+    "note": "Break it: Sections 2–4 state the fair-input, fixed-player and repeated biased-shuffle model needed to interpret biased-cut leakage. Challenge: The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers."
+  },
+  {
+    "label": "Break it — players who deviate",
+    "citation": "Alexander Koch and Stefan Walzer, “Foundations for Actively Secure Card-Based Cryptography,” 10th International Conference on Fun with Algorithms (FUN 2021), LIPIcs 157, 2020, pp. 17:1–17:23.",
+    "doi": "10.4230/LIPIcs.FUN.2021.17",
+    "catalogId": "EP2017-0423",
+    "checkedUtc": "2026-12-23",
+    "note": "Break it: This page assumes honest-but-curious players and a dealer both trust to cut fairly; the paper drops that disclaimer for players who deviate from the protocol, and shows how uniform closed shuffles, the class a uniform random cut belongs to, can be carried out in an actively secure way with a linear number of helping cards."
+  },
+  {
+    "label": "Compare — the computational route",
+    "citation": "Oded Goldreich, Silvio Micali and Avi Wigderson, “How to Play ANY Mental Game,” Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC ’87), 1987, pp. 218–229.",
+    "doi": "10.1145/28395.28420",
+    "catalogId": "CL10435",
+    "checkedUtc": "2026-12-23",
+    "note": "Compare: Where the cards compute one AND gate for two players, this paper gives a polynomial-time way to turn any game with any number of players into a protocol that leaks no partial information provided most players are honest, the general result on the computational side of the Compare table."
+  },
+  {
+    "label": "Compare",
+    "citation": "Alexander Koch, “The Landscape of Optimal Card-based Protocols,” Cryptology ePrint Archive, Report 2018/951, 2018.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2018/951",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Cryptology ePrint Archive reports carry no DOI, and OpenAlex lists no DOI for this paper.",
+    "catalogId": "EP2018-0951",
+    "checkedUtc": "2026-12-12",
+    "note": "Compare: The introduction and Table 1 compare card count, runtime and shuffle restrictions across optimal committed-format protocols."
+  }
+]
