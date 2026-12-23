@@ -218,6 +218,13 @@ class Rules(unittest.TestCase):
             play(program(body), "lazy")
         self.assertIn(MESSAGES["revealOnce"], str(stop.exception))
 
+    def test_a_caught_error_before_sending_still_ends_the_game(self):
+        # The page refuses this argument before the game sees it; catching that error must not help either.
+        body = "try:\n    oracle.reveal(float('nan'))\nexcept Exception:\n    pass\noracle.reveal(None)\nreturn 0"
+        with self.assertRaises(run_game.GameStopped) as stop:
+            play(program(body), "lazy")
+        self.assertIn("Numbers sent to the lab must be finite.", str(stop.exception))
+
     def test_true_and_false_count_as_one_and_zero_as_on_the_page(self):
         for value, guess in (("True", 1), ("False", 0)):
             outcomes = play(program(f"oracle.reveal(None)\nreturn {value}"), "lazy", 4)

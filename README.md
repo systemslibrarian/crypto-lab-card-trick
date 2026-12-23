@@ -277,10 +277,11 @@ Wilson interval, and the guesses for each of Alice's bits.
 | `src/python-kit.test.ts` | 2 | The kit ships the page's starter, worked solution and helpers, and the page's dealer weights and time limit. |
 | `src/reading.test.ts` | 3 | Pinned DOI/official-source order, real exhibit identifiers, decimal-safe Challenge notes and README synchronization. |
 
-**22 Python kit tests** (`npm run test:python`): the shared fixtures and refusal texts,
+**23 Python kit tests** (`npm run test:python`): the shared fixtures and refusal texts,
 the worked solution's exact 1/2, 5/8 and 1 by enumeration, the control and the starter
 at 1/2, fresh bits and cuts from `secrets`, every refusal and the 4-second limit, a
-caught refusal still ending the game, and `True` and `False` as on the page. A program
+caught refusal or a caught error before sending still ending the game, and `True` and
+`False` as on the page. A program
 that searches the heap and the stack for the game finds it when the game is in its own
 process, and finds nothing through `run_game.py`; replacing the random source changes
 nothing either. `run_game.py` is also run as a command.
