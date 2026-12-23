@@ -1,6 +1,11 @@
 def adversary(oracle) -> int:
-    """Return Alice's hidden bit, exactly 0 or 1."""
     view = oracle.reveal(None)
-    # TODO: use only the public row and cut weights.
-    _ = view
+    row = view["row"]
+    weights = view["cut_weights"]
+    # row: the cards after the cut,
+    #   S = spade, H = heart.
+    # weights[d]: how often the
+    #   dealer cuts by depth d.
+    # TODO: guess Alice's bit from
+    # row and weights. Return 0 or 1.
     return 0

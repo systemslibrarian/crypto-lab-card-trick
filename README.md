@@ -4,8 +4,9 @@
 
 Two players compute the AND of their secret bits using five physical playing cards — no
 electronics, no computational assumptions, security from shuffle indistinguishability
-alone. The Challenge lets students write a Python distinguisher and measure exactly how
-uniform, four-depth and lazy secret cuts change what Bob can infer about Alice's bit.
+alone. In the Challenge, students write a short Python program that guesses Alice's bit
+from one revealed row, and measure how often it is right when the dealer cuts uniformly,
+by only four depths, or by only 0 or 1.
 
 ---
 
@@ -93,9 +94,36 @@ default and puts your hands on the first control rather than merely selecting a 
    illustration rather than a measurement. Closes with three conclusions that each point
    back at something you did on the page, an applied transfer question, where the
    research went next, and the Cipher Museum's Solitaire cipher as a contrast.
-6. **Challenge** — write `def adversary(oracle) -> int:` in Python. Compare the
-   revealed row's posterior weight under Alice's two possible layouts, then measure
-   the exact 1/2, 5/8 and 1 success predictions for the three public dealer models.
+6. **Challenge** — write `def adversary(oracle) -> int:` in Python. Your program sees
+   one row after a secret cut and guesses Alice's bit. Compare how likely the row is
+   under each of her two layouts, then measure your success rate with the three public
+   dealers; the best possible rates are 1/2, 5/8 and 1.
+
+---
+
+## Challenge: guess Alice's bit from one revealed row
+
+The last tab is a Python exercise. Bob's bit is fixed at 0, so the AND answer is always
+0 and says nothing about Alice's bit. Each game draws a fresh fair bit for Alice and a
+fresh secret cut from one of three public dealers: *Uniform cut (correct)* (weights 1,
+1, 1, 1, 1 for depths 0 to 4), *Almost uniform — four depths* (1, 1, 1, 1, 0) and
+*Lazy dealer — cuts 0 or 1* (1, 1, 0, 0, 0).
+
+- **What the program receives:** one call `oracle.reveal(None)` returns a dict with
+  `row` (the five cards after the cut, such as `"SHSHH"`), `cut_weights` and
+  `bob_bit` (always 0). Alice's bit, her row before the cut and the cut depth stay
+  outside the program.
+- **What it returns:** the integer 0 or 1, its guess for Alice's bit.
+- **Win rule:** a game is won when the guess equals Alice's bit. A second `reveal`
+  call, an argument other than `None`, any other answer, an error or more than
+  4 seconds stops the batch as an error, never as a loss.
+- **Predicted results:** the worked solution compares the dealer's weight for the
+  row under each of Alice's two layouts. It reaches 1/2, 5/8 and 1, the best possible
+  success rates for the three dealers; the starter, which always answers 0, reaches
+  1/2 with every dealer.
+- **Kit:** the page offers `card-trick-python-kit.zip`, the same games for your own
+  computer (`python run_game.py starters/adversary.py --mode almost`). Your program
+  runs there in a separate Python process, as it runs in a separate worker on the page.
 
 ---
 
@@ -190,9 +218,11 @@ npm run test:a11y  # WCAG 2.1 A/AA gate in the dark theme at two widths + Chromi
 npm run test:e2e:all   # every flow across Chromium, Firefox and WebKit
 ```
 
-The downloadable `python/` kit contains `oracle.py`, `run_game.py`, starters,
-solutions, shared browser/Python fixtures and its own tests. It mirrors the browser's
-fresh-bit, fresh-cut game and reports success, signed advantage and Wilson intervals.
+The downloadable `python/` kit contains `oracle.py`, `run_game.py`, the starter, the
+worked solution, shared browser/Python fixtures and its own tests. It plays the page's
+fresh-bit, fresh-cut games, runs the student program in a separate Python process with
+the page's 4-second limit, and reports the success rate, the signed advantage with its
+Wilson interval, and the guesses for each of Alice's bits.
 
 ---
 
@@ -234,7 +264,7 @@ fresh-bit, fresh-cut game and reports success, signed advantage and Wilson inter
 
 ## Build & Verify
 
-**149 unit tests** (Vitest), all passing:
+**154 unit tests** (Vitest), all passing:
 
 | File | Tests | What it checks |
 | --- | --- | --- |
@@ -243,8 +273,21 @@ fresh-bit, fresh-cut game and reports success, signed advantage and Wilson inter
 | `src/cards/analysis.test.ts` | 45 | Reveal distributions, total variation, the closed form TV(w, w∘τ³), leakage in bits, posteriors, the observer's advantage, and the row-by-row evidence view — including 200 randomised distributions checking that only the uniform cut leaks nothing, and a check that the evidence rows sum back to exactly the headline advantage. |
 | `src/cards/necklace.test.ts` | 15 | The orbit partition: two blocks of five, closed under the cut, constant output within a block. |
 | `src/cards/shuffle.test.ts` | 21 | Rejection sampling discards the six byte values 250–255, so the 250 that remain map evenly onto the five cuts; the weighted sampler never returns an unweighted depth and never silently falls back to "no cut". |
-| `src/challenge/card-trick.test.ts` | 7 | Shared browser/Python fixtures, exact optimal rates, hidden-bit and cut sampling, public-view schema, fail-closed oracle behavior and kit alignment. |
+| `src/challenge/card-trick.test.ts` | 10 | Shared browser/Python fixtures, exact optimal rates, hidden-bit and cut sampling from `crypto.getRandomValues`, public-view schema, the game record and transcript, refusals with the kit's texts, and kit alignment. |
+| `src/python-kit.test.ts` | 2 | The kit ships the page's starter, worked solution and helpers, and the page's dealer weights and time limit. |
 | `src/reading.test.ts` | 3 | Pinned DOI/official-source order, real exhibit identifiers, decimal-safe Challenge notes and README synchronization. |
+
+**22 Python kit tests** (`npm run test:python`): the shared fixtures and refusal texts,
+the worked solution's exact 1/2, 5/8 and 1 by enumeration, the control and the starter
+at 1/2, fresh bits and cuts from `secrets`, every refusal and the 4-second limit, a
+caught refusal still ending the game, and `True` and `False` as on the page. A program
+that searches the heap and the stack for the game finds it when the game is in its own
+process, and finds nothing through `run_game.py`; replacing the random source changes
+nothing either. `run_game.py` is also run as a command.
+
+**21 deliberate mistakes** in the Challenge game (`npm run test:student-mutations`):
+each one must make its named unit test fail; the last run is recorded in
+`docs/evidence/student-challenge-mutations.json`.
 
 **Known-answer tests.** den Boer's protocol is physical, so no vector file exists to
 download. `src/cards/vectors.ts` is the honest equivalent: the **entire** input/output

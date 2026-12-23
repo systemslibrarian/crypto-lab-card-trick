@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import fixtures from '../../python/fixtures/vectors.json';
+import messages from '../../python/fixtures/messages.json';
 import {
   CARD_TRICK_MODES,
   CARD_TRICK_WEIGHTS,
@@ -114,6 +115,68 @@ describe('Card Trick Challenge', () => {
     const view = (await closed.oracles.reveal(null)) as unknown as CardTrickView;
     await closed.finish(knownAttack(view));
     await expect(closed.oracles.reveal(null)).rejects.toThrow(/already closed/);
+  });
+
+  it('reports each game with its public row, its outcome and the world it counts in', async () => {
+    for (const bit of [0, 1] as const) {
+      for (const guess of [0, 1] as const) {
+        const game = createCardTrickChallenge('almost', platform(bit, 2));
+        const view = (await game.oracles.reveal(null)) as unknown as CardTrickView;
+        const outcome = await game.finish(guess);
+        expect(outcome.won).toBe(guess === bit);
+        expect(outcome.title).toBe(guess === bit ? 'Correct hidden bit' : 'Incorrect hidden bit');
+        expect(outcome.detail).toBe(`Your guess was ${guess}; Alice’s hidden bit was ${bit}.`);
+        expect(outcome.distinguishing).toEqual({ bit, guess });
+        expect(outcome.record).toEqual({ dealer: 'almost', row: view.row });
+        expect(outcome.queries).toEqual([
+          { method: 'reveal', input: 'None', output: `row ${view.row} ; cut_weights 1, 1, 1, 1, 0 ; bob_bit 0` },
+        ]);
+      }
+    }
+    const silent = createCardTrickChallenge('lazy', platform(1, 0));
+    const outcome = await silent.finish(1);
+    expect(outcome.queries).toEqual([]);
+    expect(outcome.record).toEqual({ dealer: 'lazy', row: 'SHHSH' });
+  });
+
+  it('draws Alice’s bit and the cut from crypto.getRandomValues by default', async () => {
+    const random = vi.spyOn(Math, 'random');
+    const source = vi.spyOn(globalThis.crypto, 'getRandomValues');
+    try {
+      const seen = { uniform: new Set<string>(), lazy: new Set<string>() };
+      const bits = new Set<number>();
+      for (const mode of ['uniform', 'lazy'] as const) {
+        for (let index = 0; index < 200; index += 1) {
+          const game = createCardTrickChallenge(mode);
+          seen[mode].add(((await game.oracles.reveal(null)) as unknown as CardTrickView).row);
+          bits.add((await game.finish(0)).distinguishing!.bit);
+        }
+      }
+      // A uniform cut shows all five rows; the lazy dealer only the four rows of depths 0 and 1.
+      expect(seen.uniform.size).toBe(5);
+      expect([...seen.lazy].sort()).toEqual(['HHSHS', 'HSHSH', 'SHHSH', 'SHSHH']);
+      expect([...bits].sort()).toEqual([0, 1]);
+      expect(source).toHaveBeenCalled();
+      expect(random).not.toHaveBeenCalled();
+    } finally {
+      random.mockRestore();
+      source.mockRestore();
+    }
+  });
+
+  it('refuses with the same texts as the Python kit', async () => {
+    const argument = createCardTrickChallenge('uniform', platform(0, 0));
+    await expect(argument.oracles.reveal([])).rejects.toThrow(new TypeError(messages.revealArgument));
+    const twice = createCardTrickChallenge('uniform', platform(0, 0));
+    await twice.oracles.reveal(null);
+    await expect(twice.oracles.reveal(null)).rejects.toThrow(new Error(messages.revealOnce));
+    const closed = createCardTrickChallenge('uniform', platform(0, 0));
+    await closed.finish(0);
+    await expect(closed.oracles.reveal(null)).rejects.toThrow(new Error(messages.closed));
+    expect(() => closed.finish(0)).toThrow(new Error(messages.closed));
+    for (const answer of [2, -1, '1', true, false, null, undefined, 1.5, [1]]) {
+      expect(() => argument.parseResult(answer)).toThrow(new TypeError(messages.answer));
+    }
   });
 
   it('keeps the kit’s independent start rows aligned with the browser fixtures', () => {

@@ -82,8 +82,8 @@ export function createCardTrickChallenge(
         revealed = true;
         transcript.push({
           method: 'reveal',
-          input: 'one five-card row',
-          output: 'the public row, dealer weights and Bob’s fixed bit',
+          input: 'None',
+          output: `row ${view.row} ; cut_weights ${view.cut_weights.join(', ')} ; bob_bit ${view.bob_bit}`,
         });
         return structuredClone(view) as unknown as WireValue;
       },

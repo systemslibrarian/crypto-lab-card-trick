@@ -1,0 +1,7 @@
+{
+  "source": "The refusals that a student sees, written once. The page game (src/challenge/card-trick.ts) and the kit game (python/labkit/game.py) must use exactly these texts; both test suites read this file.",
+  "revealArgument": "Call reveal(None).",
+  "revealOnce": "This game allows one reveal(None) call.",
+  "closed": "This game is already closed.",
+  "answer": "adversary(oracle) must return the integer 0 or 1."
+}

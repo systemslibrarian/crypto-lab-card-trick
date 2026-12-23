@@ -56,7 +56,7 @@ export const READING_DATA = {
       { paper: 'landscape', why: 'The introduction and Table 1 compare card count, runtime and shuffle restrictions across optimal committed-format protocols.' },
     ],
     challenge: [
-      { paper: 'repeated', why: 'Use the declared finite dealer weights as the model; the paper does not turn one biased preset into a claim about every physical shuffle.' },
+      { paper: 'repeated', why: 'The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers.' },
     ],
   },
   labels: {

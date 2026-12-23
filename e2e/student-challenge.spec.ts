@@ -2,18 +2,30 @@ import { expect, test, type Page } from '@playwright/test';
 import { NARROW, scan } from './gate';
 import { assertThisLab } from './identity';
 
+// The same text as python/solutions/posterior.py and the page's worked solution.
 const SOLUTION = `def adversary(oracle) -> int:
     view = oracle.reveal(None)
     row = view["row"]
     weights = view["cut_weights"]
+    # Alice's row before the cut, for
+    # her bit 0 and 1 (Bob holds 0).
+    start = ["HSHSH", "SHHSH"]
 
-    def probability(start):
-        for shift in range(5):
-            if start[shift:] + start[:shift] == row:
-                return weights[shift]
+    def weight(bit):
+        # How often the dealer's cut
+        # turns start[bit] into row.
+        s = start[bit]
+        for d in range(5):
+            if s[d:] + s[:d] == row:
+                return weights[d]
         return 0
 
-    return 1 if probability("SHHSH") > probability("HSHSH") else 0
+    # Guess the bit that makes this
+    # row more likely. On a tie, both
+    # guesses are equally good.
+    if weight(1) > weight(0):
+        return 1
+    return 0
 `;
 
 async function enter(page: Page): Promise<void> {
@@ -98,6 +110,26 @@ test.describe.serial('shared Python Challenge', () => {
     expect(await runBatch(page, 20)).toBe(20);
   });
 
+  test('the control without the cut weights stays near one half where the solution is always right', async ({ page }) => {
+    await enter(page);
+    await select(page, 'card-lazy');
+    const control = SOLUTION.replace('return weights[d]', 'return 1');
+    expect(control).not.toBe(SOLUTION);
+    await page.locator('#student-code').fill(control);
+    const wins = await runBatch(page, 40);
+    // Binomial(40, 1/2): 6 to 34 lies more than 4.4 standard deviations either side of 20.
+    expect(wins).toBeGreaterThanOrEqual(6);
+    expect(wins).toBeLessThanOrEqual(34);
+    // After the game, the transcript shows the public row and weights that the program received.
+    await expect(page.locator('#student-trace')).toContainText(/row [SH]{5} ; cut_weights 1, 1, 0, 0, 0 ; bob_bit 0/);
+
+    // True counts as the guess 1, as in the Python kit.
+    await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    oracle.reveal(None)\n    return True\n');
+    await runBatch(page, 10);
+    await expect(page.locator('#student-bit0-guess0')).toHaveText('0');
+    await expect(page.locator('#student-bit1-guess0')).toHaveText('0');
+  });
+
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicates are ignored', async ({ page }) => {
     await enter(page);
     await select(page, 'card-lazy');
@@ -128,6 +160,8 @@ test.describe.serial('shared Python Challenge', () => {
     for (const [source, message] of [
       ['def adversary(oracle) -> int:\n    return 2\n', 'must return the number 0 or 1'],
       ['def adversary(oracle) -> int:\n    oracle.reveal(1)\n    return 0\n', 'Call reveal(None)'],
+      ['def adversary(oracle) -> int:\n    oracle.reveal()\n    return 0\n', 'Call reveal(None)'],
+      ['def adversary(oracle) -> int:\n    return oracle.bit\n', "The oracle has no method 'bit'"],
       ['def adversary(oracle) -> int:\n    oracle.reveal(None)\n    oracle.reveal(None)\n    return 0\n', 'one reveal(None) call'],
       ["def adversary(oracle) -> int:\n    raise ValueError('student boom')\n", 'student boom'],
     ] as const) {

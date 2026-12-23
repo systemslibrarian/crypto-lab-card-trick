@@ -44,6 +44,14 @@ const owners = {
   'forgotten sticky failure': 'fails closed on malformed, repeated and post-game calls and wrong results',
   'game stays open after finish': 'fails closed on malformed, repeated and post-game calls and wrong results',
   'out-of-range result accepted': 'fails closed on malformed, repeated and post-game calls and wrong results',
+  'Bob holds 1 in the layout': 'reproduces every shared browser/Python fixture',
+  'world counts swap bit and guess': 'reports each game with its public row, its outcome and the world it counts in',
+  'record names the wrong dealer': 'reports each game with its public row, its outcome and the world it counts in',
+  'transcript hides the row': 'reports each game with its public row, its outcome and the world it counts in',
+  'result titles swapped': 'reports each game with its public row, its outcome and the world it counts in',
+  'Alice bit from Math.random': 'draws Alice’s bit and the cut from crypto.getRandomValues by default',
+  'cut drawn from constant bytes': 'draws Alice’s bit and the cut from crypto.getRandomValues by default',
+  'refusal text changed': 'refuses with the same texts as the Python kit',
 };
 
 const mutations = [
@@ -87,6 +95,23 @@ const mutations = [
     'out-of-range result accepted',
     [[C, 'if (raw === 0 || raw === 1) return raw;', 'if (raw === 0 || raw === 1 || raw === 2) return raw as 0 | 1;']],
   ],
+  ['Bob holds 1 in the layout', [[C, 'cut(layout({ a: bit, b: 0 }), shift)', 'cut(layout({ a: bit, b: 1 }), shift)']]],
+  ['world counts swap bit and guess', [[C, 'distinguishing: { bit, guess },', 'distinguishing: { bit: guess, guess: bit },']]],
+  ['record names the wrong dealer', [[C, 'record: { dealer: mode, row: view.row },', "record: { dealer: 'uniform', row: view.row },"]]],
+  [
+    'transcript hides the row',
+    [[C, 'output: `row ${view.row} ; cut_weights', "output: `row (hidden) ; cut_weights"]],
+  ],
+  [
+    'result titles swapped',
+    [[C, "title: guess === bit ? 'Correct hidden bit' : 'Incorrect hidden bit',", "title: guess !== bit ? 'Correct hidden bit' : 'Incorrect hidden bit',"]],
+  ],
+  [
+    'Alice bit from Math.random',
+    [[C, 'randomByte: () => crypto.getRandomValues(new Uint8Array(1))[0]!,', 'randomByte: () => Math.floor(Math.random() * 256),']],
+  ],
+  ['cut drawn from constant bytes', [[C, 'draw: (weights) => drawShift(weights),', 'draw: (weights) => drawShift(weights, (n) => new Uint8Array(n)),']]],
+  ['refusal text changed', [[C, "return fail(new Error('This game allows one reveal(None) call.'));", "return fail(new Error('This game allows only one reveal call.'));"]]],
 ];
 
 const evidence = {
