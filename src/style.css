@@ -266,6 +266,10 @@ body {
   text-decoration: none;
   cursor: pointer;
 }
+/* The number is drawn from data-num, not written as text: each tab's aria-label starts with its
+   visible word, and a visible "01" that the label does not contain would break that match
+   (axe label-content-name-mismatch, WCAG 2.5.3). */
+.exhibit-strip-num::before { content: attr(data-num); }
 .exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
 .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
 /* Inside the cell: the list clips its children (overflow: hidden), so the page-wide
