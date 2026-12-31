@@ -30,8 +30,9 @@ export default defineConfig({
    *
    *   - `npm run test:a11y` (what deploy.yml's gate step runs) selects only the
    *     Chromium projects, because that workflow installs only Chromium.
-   *   - `.github/workflows/e2e.yml` installs all three engines and runs everything,
-   *     so Firefox and WebKit regressions are still caught in CI.
+   *   - deploy.yml's separate `e2e` job installs all three engines and runs
+   *     everything (`npm run test:e2e:all`), so Firefox and WebKit regressions are
+   *     still caught in CI.
    */
   projects: [
     {
